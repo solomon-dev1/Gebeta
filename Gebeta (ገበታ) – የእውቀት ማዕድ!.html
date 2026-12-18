@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gebeta (ገበታ) – የእውቀት ማዕድ!</title>
+<meta name="claude:search" content="Gebeta is a mobile-first study app for Ethiopian university freshmen. Log in, pick Social Science or Natural Science, open course notes, watch video classes, try practice questions and calculate GPA. Dark black and lime-green look with a side menu showing an activity tracker, bottom navigation, video comments and reactions, and five interface languages.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#000;--sf:#313131;--sf2:#1b1b1b;--tx:#f2f2f2;--mut:#a9a9a9;--ac:#9FFF47;--act:#9FFF47;--onac:#000;--bd:#4a4a4a;--glow:0 0 12px rgba(159,255,71,.5);--bad:#ff6b6b;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f3f6ee;--sf:#fff;--sf2:#e8eddf;--tx:#111;--mut:#555;--act:#2f6b00;--bd:#c9d1bd;--glow:0 0 10px rgba(110,200,30,.45);--bad:#b00020;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Space Grotesk","Noto Sans Ethiopic",system-ui,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s;font-size:16px;line-height:1.45}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--bd)}
+header b{font-size:18px}
+.ib{width:44px;height:44px;border-radius:4px;display:grid;place-items:center;border:1px solid var(--bd);transition:box-shadow .2s,border-color .2s}
+.ib:active,.ib:hover{box-shadow:var(--glow);border-color:var(--ac)}
+main{flex:1;padding:16px 14px 96px}
+.hero{text-align:center;padding:14px 0 22px}
+.hero svg{filter:drop-shadow(0 0 14px rgba(159,255,71,.55))}
+.hero h1{font-size:34px;font-weight:700;letter-spacing:.5px}
+.hero .am{font-family:"Noto Sans Ethiopic",sans-serif;font-weight:800;color:var(--act);font-size:20px}
+.hero p{font-family:"Noto Sans Ethiopic",sans-serif;color:var(--mut);margin-top:4px}
+h2{font-size:20px;margin:6px 0 12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:4px;transition:box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:var(--glow);border-color:var(--ac)}
+.stream{margin-bottom:12px;overflow:hidden}
+.sh{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px;font-size:18px;font-weight:700;text-align:left}
+.sh i{font-style:normal;color:var(--act);transition:transform .25s}
+.open .sh i{transform:rotate(90deg)}
+.cl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.open .cl{grid-template-rows:1fr}
+.cl>div{overflow:hidden}
+.li{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--bd);min-height:48px;text-align:left;transition:background .2s}
+.li:hover,.li:active{background:var(--sf2)}
+.li span:last-child{color:var(--act)}
+.btn{background:var(--ac);color:var(--onac);font-weight:700;border-radius:4px;padding:13px 18px;min-height:48px;width:100%;transition:box-shadow .2s,transform .1s}
+.btn:hover{box-shadow:var(--glow)}.btn:active{transform:scale(.98)}
+.btn.o{background:none;color:var(--tx);border:1px solid var(--bd)}
+.btn.o:hover{border-color:var(--ac)}
+input,select{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:4px;padding:12px;min-height:48px}
+input:focus,select:focus{border-color:var(--ac);box-shadow:var(--glow);outline:0}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.login{padding:28px 6px}
+.pw{position:relative}.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 10px;color:var(--act);font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--bg);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;font-size:12px;color:var(--mut);min-height:58px;transition:color .2s}
+nav button.on{color:var(--act)}
+nav button.on svg{filter:drop-shadow(0 0 6px var(--ac))}
+svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8}
+.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;bottom:0;left:0;width:min(320px,86%);background:var(--bg);border-right:1px solid var(--ac);box-shadow:var(--glow);z-index:9;transform:translateX(-102%);transition:transform .3s;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px}
+aside.on{transform:none}
+aside h3{font-size:13px;color:var(--mut);margin:20px 0 8px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);gap:10px}
+.sw{width:36px;height:20px;border-radius:4px;background:var(--sf);border:1px solid var(--bd);position:relative;transition:.25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;background:var(--mut);border-radius:2px;transition:.25s}
+.sw.on{background:var(--ac);box-shadow:var(--glow)}.sw.on::after{left:21px;background:var(--onac)}
+.chip{padding:9px 12px;border:1px solid var(--bd);border-radius:4px;margin:0 6px 6px 0;font-size:14px;min-height:40px}
+.chip.on{background:var(--ac);color:var(--onac);border-color:var(--ac);box-shadow:var(--glow)}
+.back{color:var(--act);padding:8px 0;font-weight:600;min-height:44px}
+.note{padding:16px;margin-bottom:12px}.note h3{margin-bottom:6px}.note p{color:var(--mut)}
+.vid{aspect-ratio:16/9;display:grid;place-items:center;background:var(--sf2);color:var(--mut);text-align:center;padding:10px;font-size:14px;border-bottom:1px solid var(--bd)}
+.vid iframe{width:100%;height:100%;border:0}
+.q{padding:16px;margin-bottom:12px}
+.o1{display:block;width:100%;text-align:left;padding:12px;margin-top:8px;border:1px solid var(--bd);border-radius:4px;min-height:46px;transition:.2s}
+.o1.ok{border-color:var(--ac);box-shadow:var(--glow);background:var(--sf2)}
+.o1.no{border-color:var(--bad)}
+.g{display:grid;grid-template-columns:1.5fr .8fr 1fr 40px;gap:6px;margin-bottom:8px;align-items:center}
+.g input,.g select{padding:8px;min-height:44px}
+.res{padding:16px;margin-top:14px;text-align:center}
+.res b{font-size:36px;color:var(--act);display:block}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--ac);color:var(--onac);padding:10px 16px;border-radius:4px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:20;box-shadow:var(--glow)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.dlg{position:fixed;inset:0;display:grid;place-items:center;z-index:12;background:rgba(0,0,0,.65);padding:20px}
+.dlg .card{padding:20px;max-width:340px;width:100%}
+.dlg .card:hover{box-shadow:none;border-color:var(--bd)}
+.bar{position:relative;height:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:35%;background:var(--ac);box-shadow:var(--glow);animation:mv 1.1s ease-in-out infinite}
+.bar.h{position:absolute;left:0;right:0;bottom:-1px}.bar.off{display:none}
+@keyframes mv{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.offb{padding:8px 14px 0;font-size:13px;background:var(--sf);color:var(--act);border-bottom:1px solid var(--bd)}.offb .bar{margin:8px -14px 0}
+.trk{height:8px;background:var(--sf2);border:1px solid var(--bd);border-radius:2px;overflow:hidden}.trk i{display:block;height:100%;background:var(--ac);box-shadow:var(--glow);transition:width .5s}
+.wk{display:flex;align-items:flex-end;gap:5px;height:48px;margin-top:6px}.wk i{flex:1;background:var(--ac);opacity:.85;border-radius:1px}
+.rx{display:flex;flex-wrap:wrap}.cmts{margin-top:6px;font-size:14px}.cmts p{margin:0 0 6px;color:var(--mut)}.cmts p b{color:var(--tx)}
+.pg{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+// ---------- Translations (UI text). Amharic is primary; others need native review. ----------
+var T={
+en:{u1:"Unit 1: Introduction",u2:"Unit 2: Core concepts",u3:"Unit 3: Worked examples",u4:"Unit 4: Review and summary",nb:"Sample notes text for %c. Add your real notes here: text, images or a PDF link.",act:"Activity",rd:"Reading",scr:"Screen time today",cpw:"Confirm new password",nm:"Passwords do not match.",off:"Connection lost. Reconnecting…",cmt:"Comments",wc:"Write a comment…",post:"Post",ls:"Lesson",login:"Log in",user:"Username",pass:"Password",show:"Show",hide:"Hide",getc:"Get your username and password from our Telegram bot",bot:"Open the Telegram bot",bad:"Wrong username or password.",empty:"Enter your username and password.",home:"Home",video:"Video Course",practice:"Practice",gpa:"GPA",social:"Social Science",natural:"Natural Science",courses:"courses",notes:"Notes",menu:"Menu",account:"Account",status:"Status",student:"Student",chpw:"Change password",newpw:"New password (6+ characters)",save:"Save password",saved:"Password changed",logout:"Log out",sure:"Log out of Gebeta?",cancel:"Cancel",contact:"Contact",chan:"Telegram announcements channel",dark:"Dark mode",lang:"Language",back:"Back",demo:"Demo account: student01 / gebeta123",novid:"Video not added yet. The admin adds a YouTube link per course.",pick:"Choose a course",noq:"No questions for this course yet.",right:"Correct!",wrong:"Not quite. Correct answer highlighted.",add:"Add course",cname:"Course",cr:"Credits",grade:"Grade",calc:"Calculate GPA",sem:"Semester GPA",cum:"Cumulative GPA",pc:"Previous credits (optional)",pg:"Previous GPA (optional)",inv:"Enter credits above 0 for at least one course.",tab:"Your notes below are sample text. Replace them with real content.",tap:"Tap to play"},
+am:{u1:"ምዕራፍ 1፡ መግቢያ",u2:"ምዕራፍ 2፡ ዋና ዋና ጽንሰ ሐሳቦች",u3:"ምዕራፍ 3፡ የተሠሩ ምሳሌዎች",u4:"ምዕራፍ 4፡ ክለሳና ማጠቃለያ",nb:"የ%c ናሙና ማስታወሻ። እውነተኛ ማስታወሻዎን እዚህ ይጨምሩ፡ ጽሑፍ፣ ምስል ወይም የPDF ማስፈንጠሪያ።",act:"እንቅስቃሴ",rd:"ንባብ",scr:"የዛሬ የስክሪን ጊዜ",cpw:"አዲሱን የይለፍ ቃል ያረጋግጡ",nm:"የይለፍ ቃሎቹ አይመሳሰሉም።",off:"ግንኙነት ተቋርጧል። እንደገና በመሞከር ላይ…",cmt:"አስተያየቶች",wc:"አስተያየት ይጻፉ…",post:"ላክ",ls:"ትምህርት",tap:"ለማጫወት ይንኩ",login:"ግባ",user:"የተጠቃሚ ስም",pass:"የይለፍ ቃል",show:"አሳይ",hide:"ደብቅ",getc:"የተጠቃሚ ስምና የይለፍ ቃልዎን ከቴሌግራም ቦታችን ያግኙ",bot:"የቴሌግራም ቦቱን ክፈት",bad:"የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።",empty:"የተጠቃሚ ስምና የይለፍ ቃል ያስገቡ።",home:"መነሻ",video:"ቪዲዮ",practice:"ልምምድ",gpa:"ጂፒኤ",social:"ማኅበራዊ ሳይንስ",natural:"የተፈጥሮ ሳይንስ",courses:"ኮርሶች",notes:"ማስታወሻ",menu:"ምናሌ",account:"መለያ",status:"ሁኔታ",student:"ተማሪ",chpw:"የይለፍ ቃል ቀይር",newpw:"አዲስ የይለፍ ቃል (6+ ፊደላት)",save:"አስቀምጥ",saved:"የይለፍ ቃል ተቀይሯል",logout:"ውጣ",sure:"ከገበታ መውጣት ይፈልጋሉ?",cancel:"ሰርዝ",contact:"አድራሻ",chan:"የቴሌግራም ማስታወቂያ ቻናል",dark:"ጨለማ ሁነታ",lang:"ቋንቋ",back:"ተመለስ",novid:"ቪዲዮ ገና አልተጨመረም።",pick:"ኮርስ ይምረጡ",noq:"ለዚህ ኮርስ ገና ጥያቄ የለም።",right:"ትክክል!",wrong:"አልሆነም። ትክክለኛው መልስ ተመልክቷል።",add:"ኮርስ ጨምር",cname:"ኮርስ",cr:"ክሬዲት",grade:"ውጤት",calc:"ጂፒኤ አስላ",sem:"የሴሚስተር ጂፒኤ",cum:"ድምር ጂፒኤ",pc:"ቀዳሚ ክሬዲት (አማራጭ)",pg:"ቀዳሚ ጂፒኤ (አማራጭ)",inv:"ቢያንስ ለአንድ ኮርስ ከ0 በላይ ክሬዲት ያስገቡ።",demo:"የሙከራ መለያ፡ student01 / gebeta123"},
+om:{u1:"Boqonnaa 1: Seensa",u2:"Boqonnaa 2: Yaad-rimeewwan ijoo",u3:"Boqonnaa 3: Fakkeenyota hojjetaman",u4:"Boqonnaa 4: Irra deebii fi cuunfaa",nb:"Yaadannoo fakkeenyaa %c. Yaadannoo kee dhugaa asitti dabali: barruu, suuraa ykn liinkii PDF.",act:"Sochii",rd:"Dubbisa",scr:"Yeroo islaakirii har'aa",cpw:"Jecha icciitii haaraa mirkaneessi",nm:"Jechoonni icciitii wal hin simne.",off:"Walitti dhufeenyi addaan citeera. Deebi'ee yaalaa jira…",cmt:"Yaada",wc:"Yaada barreessi…",post:"Ergi",ls:"Barnoota",login:"Seeni",user:"Maqaa fayyadamaa",pass:"Jecha icciitii",show:"Agarsiisi",hide:"Dhoksi",home:"Mana",video:"Viidiyoo",practice:"Shaakala",gpa:"GPA",social:"Saayinsii Hawaasaa",natural:"Saayinsii Uumamaa",courses:"koorsota",notes:"Yaadannoo",menu:"Menyuu",account:"Herrega",status:"Haala",student:"Barataa",chpw:"Jecha icciitii jijjiiri",logout:"Ba'i",cancel:"Haqi",contact:"Quunnamtii",chan:"Chaanaalii Telegiraamii",dark:"Haalata dukkanaa",lang:"Afaan",back:"Duubatti",add:"Koorsii itti dabali",cname:"Koorsii",cr:"Kireediitii",grade:"Madaallii",calc:"GPA herregi",sem:"GPA semistara",cum:"GPA waliigalaa"},
+ti:{u1:"ምዕራፍ 1፡ መእተዊ",u2:"ምዕራፍ 2፡ ቀንዲ ሓሳባት",u3:"ምዕራፍ 3፡ ዝተሰርሑ ኣብነታት",u4:"ምዕራፍ 4፡ ግምገማን ጠቕላላን",nb:"ናይ %c ናሙና መዘኻኸሪ። ናትካ ሓቀኛ መዘኻኸሪ ኣብዚ ወስኽ።",act:"ንጥፈት",rd:"ንባብ",scr:"ናይ ሎሚ ናይ ስክሪን ግዜ",cpw:"ሓደስቲ ቃል ሕቡእ ኣረጋግጽ",nm:"ቃላት ሕቡእ ኣይተመሳሰሉን።",off:"ርክብ ተቖሪጹ። ዳግማይ ይፍትን ኣሎ…",cmt:"ርእይቶታት",wc:"ርእይቶ ጸሓፍ…",post:"ለኣኽ",ls:"ትምህርቲ",login:"እቶ",user:"ሽም ተጠቃሚ",pass:"ቃል ሕቡእ",show:"ኣርኢ",hide:"ሰውር",home:"ገዛ",video:"ቪድዮ",practice:"ልምምድ",gpa:"ጂፒኤ",social:"ማሕበራዊ ሳይንስ",natural:"ተፈጥሮ ሳይንስ",courses:"ኮርሳት",notes:"መዘኻኸሪ",menu:"ምናሌ",account:"ኣካውንት",status:"ኩነታት",student:"ተማሃራይ",chpw:"ቃል ሕቡእ ቐይር",logout:"ወጻእ",cancel:"ሰርዝ",contact:"ርክብ",chan:"ቴሌግራም ቻነል",dark:"ጸልማት",lang:"ቋንቋ",back:"ተመለስ",add:"ኮርስ ወስኽ",cname:"ኮርስ",cr:"ክረዲት",grade:"ውጽኢት",calc:"ጂፒኤ ሓሳብ",sem:"ጂፒኤ ሰሚስተር",cum:"ጠቕላላ ጂፒኤ"},
+so:{u1:"Cutubka 1: Hordhac",u2:"Cutubka 2: Fikradaha aasaasiga ah",u3:"Cutubka 3: Tusaalooyin la xalliyay",u4:"Cutubka 4: Dib-u-eegis iyo soo koobid",nb:"Qoraal tusaale ah oo %c. Halkan ku dar qoraalkaaga dhabta ah.",act:"Dhaqdhaqaaq",rd:"Akhris",scr:"Waqtiga shaashadda maanta",cpw:"Xaqiiji erayga sirta cusub",nm:"Erayada sirta ah isma laha.",off:"Xiriirka ayaa go'ay. Dib ayaa loo isku dayayaa…",cmt:"Faallooyin",wc:"Qor faallo…",post:"Dir",ls:"Cashar",login:"Gal",user:"Magaca isticmaalaha",pass:"Erayga sirta ah",show:"Tus",hide:"Qari",home:"Guriga",video:"Muuqaal",practice:"Layliyo",gpa:"GPA",social:"Culuunta Bulshada",natural:"Culuunta Dabiiciga",courses:"koorsooyin",notes:"Qoraallo",menu:"Menu",account:"Akoon",status:"Xaalad",student:"Arday",chpw:"Beddel erayga sirta",logout:"Ka bax",cancel:"Jooji",contact:"Xiriir",chan:"Kanaalka Telegram",dark:"Habka mugdiga",lang:"Luqad",back:"Dib",add:"Kudar koorso",cname:"Koorso",cr:"Saacadaha",grade:"Darajo",calc:"Xisaabi GPA",sem:"GPA xilliga",cum:"GPA guud"}
+};
+var LN={en:"English",am:"አማርኛ",om:"Afaan Oromoo",ti:"ትግርኛ",so:"Soomaali"};
+// ---------- Sample content (replace with your database later) ----------
+var STREAMS={social:["Communicative English","Geography of Ethiopia and the Horn","History of Ethiopia and the Horn","Civics and Ethical Education","Logic and Critical Thinking"],natural:["Mathematics for Natural Science","Applied Physics","General Chemistry","General Biology","Emerging Technologies"]};
+var ALL=STREAMS.social.concat(STREAMS.natural);
+var CN={"Communicative English":["የተግባቦት እንግሊዝኛ","Ingiliffa Quunnamtii","ናይ ርክብ እንግሊዝኛ","Ingiriisi Isgaarsiineed"],"Geography of Ethiopia and the Horn":["የኢትዮጵያና የአፍሪካ ቀንድ ጂኦግራፊ","Jiyoograafii Itiyoophiyaa fi Gaanfa Afrikaa","ጂኦግራፊ ኢትዮጵያን ቀርኒ ኣፍሪቃን","Juqraafiga Itoobiya iyo Geeska Afrika"],"History of Ethiopia and the Horn":["የኢትዮጵያና የአፍሪካ ቀንድ ታሪክ","Seenaa Itiyoophiyaa fi Gaanfa Afrikaa","ታሪኽ ኢትዮጵያን ቀርኒ ኣፍሪቃን","Taariikhda Itoobiya iyo Geeska Afrika"],"Civics and Ethical Education":["ሲቪክስና ሥነ ምግባር ትምህርት","Siiviiksii fi Barnoota Safuu","ሲቪክስን ስነ-ምግባራዊ ትምህርትን","Ilbaxnimada iyo Tacliinta Akhlaaqda"],"Logic and Critical Thinking":["አመክንዮና ሂሳዊ አስተሳሰብ","Logiikii fi Yaada Qeequ","ሎጂክን ሂሳዊ ኣተሓሳስባን","Mantiq iyo Fikir Qiimeyn"],"Mathematics for Natural Science":["ሒሳብ ለተፈጥሮ ሳይንስ","Herrega Saayinsii Uumamaatiif","ሒሳብ ንተፈጥሮ ሳይንስ","Xisaab Culuunta Dabiiciga"],"Applied Physics":["ተግባራዊ ፊዚክስ","Fiiziksii Hojiirra Oolu","ተግባራዊ ፊዚክስ","Fiisigis Dabaqan"],"General Chemistry":["አጠቃላይ ኬሚስትሪ","Keemistirii Waliigalaa","ሓፈሻዊ ኬሚስትሪ","Kimistari Guud"],"General Biology":["አጠቃላይ ባዮሎጂ","Baayoloojii Waliigalaa","ሓፈሻዊ ባዮሎጂ","Bayooloji Guud"],"Emerging Technologies":["አዳዲስ ቴክኖሎጂዎች","Teknooloojiiwwan Haaraa","ሓደስቲ ቴክኖሎጂታት","Tignoolajiyada Soo Baxaysa"]};
+var LI={am:0,om:1,ti:2,so:3};
+function cn(c){return S.lang!=="en"&&CN[c]?CN[c][LI[S.lang]]:c}
+var QS={"Mathematics for Natural Science":[{q:"What is the derivative of x²?",o:["x","2x","x²","2"],a:1},{q:"Solve: 2x + 6 = 14",o:["x = 3","x = 4","x = 5","x = 10"],a:1}],"Applied Physics":[{q:"The SI unit of force is the…",o:["Joule","Watt","Newton","Pascal"],a:2}],"General Chemistry":[{q:"What is the atomic number of carbon?",o:["4","6","8","12"],a:1}],"History of Ethiopia and the Horn":[{q:"The Battle of Adwa took place in…",o:["1836","1896","1936","1974"],a:1}],"Communicative English":[{q:"Choose the correct sentence.",o:["She go to class.","She goes to class.","She going to class.","She gone to class."],a:1}]};
+var GR={"A+":4,"A":4,"A-":3.75,"B+":3.5,"B":3,"B-":2.75,"C+":2.5,"C":2,"C-":1.75,"D":1,"F":0};
+var BOT="https://t.me/",CH="https://t.me/"; // put your real Telegram links here
+var CONTACT="support@gebeta.example | +251 9XX XXX XXX";
+// ---------- State ----------
+var S={user:null,lang:"en",theme:"dark",view:"home",course:null,open:{social:true},drawer:false,dlg:false,showpw:false,err:"",busy:false,pwmsg:"",qc:"",rows:[{n:"",c:"3",g:"A"},{n:"",c:"4",g:"B+"},{n:"",c:"3",g:"B"}],pc:"",pgp:"",res:null,vmsg:{},pw:"gebeta123",pwo:false,off:!navigator.onLine,co:{},act:{p:0,v:0,r:0,d:{}},cm:{}};
+try{var sv=JSON.parse(localStorage.getItem("gebeta")||"{}");["user","lang","theme","pw","act","cm"].forEach(function(k){if(sv[k])S[k]=sv[k]})}catch(e){}
+var had=false;try{had=!!localStorage.getItem("gebeta")}catch(e){}
+if(!had){S.theme=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}
+function save(){try{localStorage.setItem("gebeta",JSON.stringify({user:S.user,lang:S.lang,theme:S.theme,pw:S.pw,act:S.act,cm:S.cm}))}catch(e){}}
+function t(k){return (T[S.lang]&&T[S.lang][k])||T.en[k]||k}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.className="on";clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=""},2200)}
+function ic(p){return '<svg class="i" viewBox="0 0 24 24">'+p+'</svg>'}
+var ICONS={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',video:'<rect x="3" y="5" width="18" height="14"/><path d="M10 9l5 3-5 3z"/>',practice:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/>',gpa:'<rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>'};
+function logo(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="56" r="38" fill="none" stroke="#9FFF47" stroke-width="3"/><circle cx="50" cy="56" r="30" fill="none" stroke="#9FFF47" stroke-width="1.5" opacity=".6"/><path d="M50 70V32M50 32L24 38v30l26 5zM50 32l26 6v30l-26 5z" fill="rgba(159,255,71,.18)" stroke="#9FFF47" stroke-width="3" stroke-linejoin="miter"/></svg>'}
+// ---------- Views ----------
+function vLogin(){return '<main class="login pg">'+ob()+'<div class="hero">'+logo(96)+'<h1>Gebeta</h1><div class="am">ገበታ</div><p>የእውቀት ማዕድ!</p></div>'+
+'<label for="u">'+t("user")+'</label><input id="u" autocomplete="username" autocapitalize="none">'+
+'<label for="p">'+t("pass")+'</label><div class="pw"><input id="p" type="'+(S.showpw?"text":"password")+'" autocomplete="current-password"><button onclick="tpw()" type="button">'+t(S.showpw?"hide":"show")+'</button></div>'+
+'<div class="err" role="alert">'+S.err+'</div>'+(S.busy?'<div class="bar" style="margin-bottom:10px"><i></i></div>':'')+'<button class="btn" onclick="doLogin()">'+(S.busy?"…":t("login"))+'</button>'+
+'<p style="margin-top:18px;color:var(--mut);font-size:14px">'+t("getc")+'. <a style="color:var(--act)" href="'+BOT+'" target="_blank" rel="noopener">'+t("bot")+'</a></p><p style="margin-top:10px;color:var(--mut);font-size:13px">'+t("demo")+'</p></main>'}
+function vHome(){var h='<main class="pg"><div class="hero">'+logo(84)+'<h1>Gebeta</h1><div class="am">ገበታ</div><p>የእውቀት ማዕድ!</p></div>';
+["social","natural"].forEach(function(k){h+='<div class="card stream'+(S.open[k]?" open":"")+'"><button class="sh" onclick="tgl(\''+k+'\')">'+t(k)+' <i>›</i></button><div class="cl"><div>'+STREAMS[k].map(function(c,i){return '<button class="li" onclick="openC(\''+k+i+'\')"><span>'+cn(c)+'</span><span>›</span></button>'}).join("")+'</div></div></div>'});return h+'</main>'}
+function cname(id){return STREAMS[id.slice(0,-1)==="social"?"social":"natural"][+id.slice(-1)]}
+function vCourse(){var c=cname(S.course);var parts=[t("u1"),t("u2"),t("u3"),t("u4")];
+return '<main class="pg"><button class="back" onclick="go(\'home\')">‹ '+t("back")+'</button><h2>'+cn(c)+'</h2>'+parts.map(function(p){return '<div class="card note"><h3>'+p+'</h3><p>'+t("nb").replace("%c",cn(c))+'</p></div>'}).join("")+'</main>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function ob(){return S.off?'<div class="offb" role="status">'+t("off")+'<div class="bar"><i></i></div></div>':''}
+function acc(ti,inner){return '<div class="card stream"><button class="sh" onclick="this.parentNode.classList.toggle(\'open\')">'+ti+' <i>›</i></button><div class="cl"><div>'+inner+'</div></div></div>'}
+function stats(){var a=S.act,ds=[],mx=1,i,k,m;
+for(i=6;i>=0;i--){k=new Date(Date.now()-i*864e5).toISOString().slice(0,10);m=Math.round((a.d[k]||0)/60);ds.push(m);mx=Math.max(mx,m)}
+function pb(l,n,g){var p=Math.min(100,Math.round(n/g*100));return '<div style="margin:8px 0"><div class="row" style="border:0;padding:0 0 4px;font-size:13px"><span>'+l+'</span><span style="color:var(--act)">'+p+'%</span></div><div class="trk"><i style="width:'+p+'%"></i></div></div>'}
+return pb(t("practice"),a.p,20)+pb(t("video"),a.v,10)+pb(t("rd"),a.r,10)+'<div style="font-size:13px;margin-top:12px">'+t("scr")+': <b style="color:var(--act)">'+ds[6]+' min</b></div><div class="wk">'+ds.map(function(x){return '<i style="height:'+Math.max(4,Math.round(x/mx*100))+'%"></i>'}).join("")+'</div>'}
+function pwf(){return '<div class="pg"><label for="np">'+t("newpw")+'</label><input id="np" type="password" autocomplete="new-password"><label for="cp">'+t("cpw")+'</label><input id="cp" type="password" autocomplete="new-password"><div style="height:10px"></div><button class="btn o" onclick="chpw()">'+t("save")+'</button><div class="err">'+S.pwmsg+'</div></div>'}
+function vph(k){return '<button class="btn" style="width:auto" onclick="pv(\''+k+'\')">▶ '+t("tap")+'</button>'}
+function vbHtml(k){var d=cmd(k);return '<div class="rx">'+["👍","❤️","🔥"].map(function(e){return '<button class="chip'+(d.me[e]?" on":"")+'" onclick="rx(\''+k+'\',\''+e+'\')">'+e+' '+(d.r[e]||0)+'</button>'}).join("")+'<button class="chip" onclick="tc(\''+k+'\')">'+t("cmt")+' ('+d.c.length+')</button></div>'+
+(S.co[k]?'<div class="cmts">'+d.c.map(function(c){return '<p><b>'+esc(c.u)+'</b> '+esc(c.x)+'</p>'}).join("")+'<div style="display:flex;gap:6px"><input id="ci'+k+'" placeholder="'+t("wc")+'" maxlength="300"><button class="btn" style="width:auto" onclick="postc(\''+k+'\')">'+t("post")+'</button></div></div>':'')}
+function vVideo(){var h='<main class="pg"><h2>'+t("video")+'</h2>';
+["social","natural"].forEach(function(s){h+='<h3 style="margin:16px 0 8px;color:var(--act)">'+t(s)+'</h3>'+STREAMS[s].map(function(c,i){
+return acc(cn(c),[1,2].map(function(n){var k=s+i+"-"+n;return '<div style="padding:12px 14px;border-top:1px solid var(--bd)"><div class="vid" id="v'+k+'">'+vph(k)+'</div><div style="font-weight:600;margin:8px 0 6px">'+t("ls")+' '+n+'</div><div id="b'+k+'">'+vbHtml(k)+'</div></div>'}).join(""))}).join("")});return h+'</main>'}
+function vPractice(){var h='<main class="pg"><h2>'+t("practice")+'</h2>';
+["social","natural"].forEach(function(s){h+='<h3 style="margin:16px 0 8px;color:var(--act)">'+t(s)+'</h3>'+STREAMS[s].map(function(c){var qs=QS[c]||[],ci=ALL.indexOf(c);
+return acc(cn(c)+' <small style="color:var(--mut)">('+qs.length+')</small>',qs.length?qs.map(function(q,qi){return '<div class="q" style="border-top:1px solid var(--bd)"><b>'+(qi+1)+'. '+q.q+'</b>'+q.o.map(function(o,oi){return '<button class="o1" onclick="ans(this,'+ci+','+qi+','+oi+')">'+o+'</button>'}).join("")+'<div class="fb" style="margin-top:8px;font-weight:600"></div></div>'}).join(""):'<p style="padding:14px 16px;color:var(--mut)">'+t("noq")+'</p>')}).join("")});return h+'</main>'}
+function vGpa(){return '<main class="pg"><h2>'+t("gpa")+'</h2><div class="g" style="color:var(--mut);font-size:13px"><span>'+t("cname")+'</span><span>'+t("cr")+'</span><span>'+t("grade")+'</span><span></span></div>'+
+S.rows.map(function(r,i){return '<div class="g"><input value="'+r.n+'" oninput="S.rows['+i+'].n=this.value" aria-label="'+t("cname")+'"><input type="number" inputmode="decimal" min="0" value="'+r.c+'" oninput="S.rows['+i+'].c=this.value" aria-label="'+t("cr")+'"><select onchange="S.rows['+i+'].g=this.value">'+Object.keys(GR).map(function(g){return '<option'+(g===r.g?" selected":"")+'>'+g+'</option>'}).join("")+'</select><button class="ib" style="width:40px;height:44px" onclick="S.rows.splice('+i+',1);draw()" aria-label="Remove">×</button></div>'}).join("")+
+'<button class="btn o" onclick="S.rows.push({n:\'\',c:\'3\',g:\'A\'});draw()">+ '+t("add")+'</button>'+
+'<label>'+t("pc")+'</label><input type="number" inputmode="decimal" min="0" value="'+S.pc+'" oninput="S.pc=this.value"><label>'+t("pg")+'</label><input type="number" inputmode="decimal" min="0" max="4" step="0.01" value="'+S.pgp+'" oninput="S.pgp=this.value"><div style="height:14px"></div><button class="btn" onclick="calc()">'+t("calc")+'</button><div id="res"></div></main>'}
+function vDrawer(){return '<div class="ov'+(S.drawer?" on":"")+'" onclick="dr(false)"></div><aside class="'+(S.drawer?"on":"")+'" aria-label="'+t("menu")+'"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Gebeta</b><button class="ib" onclick="dr(false)" aria-label="Close">×</button></div>'+
+'<h3>'+t("account")+'</h3><div class="row"><span>'+t("user")+'</span><b>'+S.user+'</b></div><div class="row"><span>'+t("status")+'</span><b style="color:var(--act)">'+t("student")+'</b></div><h3>'+t("act")+'</h3>'+stats()+'<button class="row" style="width:100%;margin-top:14px;text-align:left" onclick="S.pwo=!S.pwo;S.pwmsg=\'\';draw()"><span>'+t("chpw")+'</span><span>'+(S.pwo?"−":"+")+'</span></button>'+(S.pwo?pwf():'')+
+'' +
+'<h3>'+t("contact")+'</h3><div class="row" style="font-size:12px;color:var(--mut);word-break:break-all">'+CONTACT+'</div><div class="row"><a style="color:var(--act)" href="'+CH+'" target="_blank" rel="noopener">'+t("chan")+' ›</a></div>'+
+'<div class="row" style="margin-top:12px"><span>'+t("dark")+'</span><button class="sw'+(S.theme==="dark"?" on":"")+'" role="switch" aria-checked="'+(S.theme==="dark")+'" onclick="S.theme=S.theme===\'dark\'?\'light\':\'dark\';save();draw()"></button></div>'+
+'<h3>'+t("lang")+'</h3><div>'+Object.keys(LN).map(function(k){return '<button class="chip'+(k===S.lang?" on":"")+'" onclick="S.lang=\''+k+'\';save();draw()">'+LN[k]+'</button>'}).join("")+'</div>'+
+'<div style="height:20px"></div><button class="btn o" onclick="S.dlg=true;draw()">'+t("logout")+'</button></aside>'+
+(S.dlg?'<div class="dlg"><div class="card"><p style="margin-bottom:16px;font-weight:600">'+t("sure")+'</p><button class="btn" onclick="out()">'+t("logout")+'</button><div style="height:8px"></div><button class="btn o" onclick="S.dlg=false;draw()">'+t("cancel")+'</button></div></div>':'')}
+function draw(){document.documentElement.setAttribute("data-theme",S.theme);document.documentElement.lang=S.lang==="am"||S.lang==="ti"?"am":S.lang;var a=document.getElementById("app");
+if(!S.user){a.innerHTML=vLogin();return}
+var titles={home:"Gebeta",course:t("notes"),video:t("video"),practice:t("practice"),gpa:t("gpa")};
+var v={home:vHome,course:vCourse,video:vVideo,practice:vPractice,gpa:vGpa}[S.view]();
+var nv=["home","video","practice","gpa"].map(function(k){return '<button class="'+((S.view===k||(S.view==="course"&&k==="home"))?"on":"")+'" onclick="go(\''+k+'\')">'+ic(ICONS[k])+'<span>'+t(k)+'</span></button>'}).join("");
+var st=a.querySelector("main")?a.querySelector("main").scrollTop:0;
+a.innerHTML='<header><button class="ib" onclick="dr(true)" aria-label="'+t("menu")+'">'+ic(ICONS.menu)+'</button><b>'+titles[S.view]+'</b><div class="bar h'+((S.view==="home"||S.off)?"":" off")+'"><i></i></div></header>'+ob()+v+'<nav><div>'+nv+'</div></nav>'+vDrawer()}
+// ---------- Actions ----------
+function tpw(){var u=document.getElementById("u").value;S.showpw=!S.showpw;draw();document.getElementById("u").value=u}
+function doLogin(){var u=document.getElementById("u").value.trim(),p=document.getElementById("p").value;if(!u||!p){S.err=t("empty");draw();document.getElementById("u").value=u;return}
+S.busy=true;S.err="";draw();setTimeout(function(){S.busy=false;if(u==="student01"&&p===S.pw){S.user=u;S.view="home";save()}else{S.err=t("bad")}draw()},600)}
+function out(){S.user=null;S.dlg=false;S.drawer=false;save();draw()}
+function dr(o){S.drawer=o;S.pwmsg="";draw()}
+function go(v){S.view=v;S.drawer=false;draw();window.scrollTo(0,0)}
+function tgl(k){S.open[k]=!S.open[k];draw()}
+function openC(id){S.act.r++;save();S.course=id;S.view="course";draw();window.scrollTo(0,0)}
+function chpw(){var v=document.getElementById("np").value,c=document.getElementById("cp").value;if(v.length<6){S.pwmsg=t("newpw");draw();return}if(v!==c){S.pwmsg=t("nm");draw();return}S.pw=v;S.pwo=false;save();S.pwmsg="";toast(t("saved"));dr(false)}
+var YT={}; // YouTube IDs by lesson key, e.g. {"social0-1":"VIDEO_ID"} = stream + course number + "-" + lesson number
+function pv(k){S.act.v++;save();var e=document.getElementById("v"+k);if(YT[k]){e.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+YT[k]+'" allowfullscreen></iframe>'}else{e.textContent=t("novid")}}
+function ans(b,ci,qi,oi){var q=QS[ALL[ci]][qi],card=b.parentNode,bs=card.querySelectorAll(".o1");if(card.dataset.d)return;card.dataset.d=1;S.act.p++;save();bs[q.a].className+=" ok";if(oi!==q.a)b.className+=" no";card.querySelector(".fb").textContent=oi===q.a?t("right"):t("wrong")}
+function cmd(k){return S.cm[k]||(S.cm[k]={r:{},me:{},c:[]})}
+function vb(k){document.getElementById("b"+k).innerHTML=vbHtml(k)}
+function rx(k,e){var d=cmd(k);if(d.me[e]){d.me[e]=0;d.r[e]--}else{d.me[e]=1;d.r[e]=(d.r[e]||0)+1}save();vb(k)}
+function tc(k){S.co[k]=!S.co[k];vb(k)}
+function postc(k){var i=document.getElementById("ci"+k),x=i.value.trim();if(!x)return;cmd(k).c.push({u:S.user,x:x});save();vb(k)}
+window.addEventListener("offline",function(){S.off=true;draw()});
+window.addEventListener("online",function(){S.off=false;draw()});
+setInterval(function(){if(S.user&&!document.hidden){var d=new Date().toISOString().slice(0,10);S.act.d[d]=(S.act.d[d]||0)+10;save()}},10000);
+function calc(){var tp=0,tc=0;S.rows.forEach(function(r){var c=parseFloat(r.c);if(c>0){tc+=c;tp+=c*GR[r.g]}});var el=document.getElementById("res");
+if(!tc){el.innerHTML='<div class="err">'+t("inv")+'</div>';return}
+var g=tp/tc,h='<div class="card res"><span style="color:var(--mut)">'+t("sem")+'</span><b>'+g.toFixed(2)+'</b>';
+var pc=parseFloat(S.pc),pg=parseFloat(S.pgp);if(pc>0&&pg>=0&&pg<=4){h+='<span style="color:var(--mut)">'+t("cum")+'</span><b>'+((pg*pc+tp)/(pc+tc)).toFixed(2)+'</b>'}
+el.innerHTML=h+'</div>'}
+draw();
+</script>
+</body>
+</html>
